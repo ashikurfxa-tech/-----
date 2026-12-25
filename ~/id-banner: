@@ -1,0 +1,12 @@
+cd ~/id-banner
+for f in *" ."*; do mv "$f" "${f/ ./.}"; done
+mv "uninstall sh" uninstall.sh
+mkdir -p config core modules assets tests
+mv settings.conf config/
+mv engine.sh banner.sh terminal.sh core/
+mv tool_manager.sh settings_menu.sh modules/
+mv hood_banner.ans preview.png regenerate_banner.py assets/
+mv test.sh tests/
+bash tests/test.sh
+bash install.sh
+exec bash
